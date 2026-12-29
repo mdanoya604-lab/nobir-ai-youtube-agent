@@ -1,0 +1,32 @@
+
+name: NOBIR AI Daily Draft
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  create-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Create daily video draft
+        run: python agent.py
+
+      - name: Save draft
+        uses: actions/upload-artifact@v4
+        with:
+          name: nobir-ai-video-draft
+          path: drafts/
+          retention-days: 7

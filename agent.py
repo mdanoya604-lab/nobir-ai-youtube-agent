@@ -6,7 +6,7 @@ from pathlib import Path
 # Version 1.0
 # Draft daily :  uploads videos
 
-CHANNEL = "Hot Game 587"
+CHANNEL = "name"
 VIDEO_STYLE = "Original 3D Cartoon Adventure"
 
 STORIES = [
@@ -101,5 +101,5 @@ No automatic YouTube upload.
     print("File:", file)
     print("Status: Waiting for approval.")
 
-if __Hotgaming587__ == "__main__":
+if __name__ == "__main__":
     create_daily_draft()
